@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: face-recognition-system
+    runtime: docker
+    plan: free
+    healthCheckPath: /healthz
+    envVars:
+      - key: SECRET_KEY
+        generateValue: true
+      - key: FACE_DATA_KEY
+        generateValue: true
+      - key: RETENTION_HOURS
+        value: "24"
